@@ -120,7 +120,8 @@ h1 .w{display:inline-block;animation:blur-in .9s var(--ease-out) backwards;anima
 @media (hover:hover) and (pointer:fine){.tag3d:hover{border-color:var(--c)}}
 
 /* services */
-.services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:48px}
+.services{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:48px}
+@media (max-width:1100px){.services{grid-template-columns:repeat(2,minmax(0,1fr))}.services .svc:last-child{grid-column:1/-1}}
 .svc{transition:border-color .2s ease;position:relative;border:1px solid var(--line);border-radius:20px;padding:34px;background:linear-gradient(180deg,var(--surface-2),var(--surface));box-shadow:inset 0 1px 0 rgba(255,255,255,.05);overflow:hidden}
 .svc::before{content:"";position:absolute;left:34px;right:34px;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--c),transparent);opacity:.7}
 .svc .k{font:400 .76rem var(--mono);color:var(--c)}
@@ -200,6 +201,11 @@ h1 .w{display:inline-block;animation:blur-in .9s var(--ease-out) backwards;anima
 .wk .tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
 .wk .tags li{font:400 .74rem var(--mono);color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:3px 8px}
 .wk .links{margin-top:8px}
+.wk .hard{font-size:.92rem;color:var(--muted);border-left:2px solid var(--c,var(--fe));padding:2px 0 2px 14px}
+.wk .hard b{display:block;font:500 .7rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin-bottom:3px}
+.nudge{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;margin-top:22px;padding:22px 26px;border:1px dashed var(--line-2);border-radius:18px}
+.nudge p{margin:0;color:var(--soft);font-size:1.05rem}
+.nudge p b{color:var(--text);font-weight:500}
 /* ---- animated posters: each project gets a looping scene, and hovering it scrolls the real site ---- */
 .poster{container-type:inline-size}
 .poster .chrome .addr{margin-left:8px;font:400 .66rem var(--mono);opacity:.6;letter-spacing:.02em}
@@ -455,8 +461,9 @@ h1 .w{display:inline-block;animation:blur-in .9s var(--ease-out) backwards;anima
 /* the hero melts into the page so the globe never ends on a hard line */
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:clamp(140px,26%,260px);z-index:3;pointer-events:none;
   background:linear-gradient(to bottom,transparent,rgba(7,8,10,.72) 55%,var(--bg) 96%)}
-#services{margin-top:-56px;z-index:4;padding-top:72px;padding-bottom:64px}
-#services::before{display:none}
+.hero + section{margin-top:-56px;z-index:4;padding-top:72px}
+.hero + section::before{display:none}
+#services{padding-bottom:64px}
 
 /* ---- micro-interactions ---- */
 .prog{position:fixed;left:0;top:0;width:100%;height:2px;z-index:60;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--fe),var(--tl));pointer-events:none}
@@ -550,9 +557,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <a class="brand" href="#top">Abhiram Appani<span class="dot" aria-hidden="true"></span></a>
     <nav class="links" id="navlinks" aria-label="Sections">
       <span class="pill" aria-hidden="true"></span>
+      <a class="l" href="#projects">Work</a>
       <a class="l" href="#services">Services</a>
       <a class="l" href="#skills">Skills</a>
-      <a class="l" href="#projects">Projects</a>
       <a class="l" href="#about">About</a>
       <a class="l" href="#photos">Photos</a>
     </nav>
@@ -569,7 +576,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <span class="l1" aria-hidden="true"><span class="w" style="--d:0">I</span> <span class="w" style="--d:1">design,</span> <span class="w" style="--d:2">build</span> <span class="w" style="--d:3">and</span> <span class="w" style="--d:4">ship</span></span>
       <span class="rot" id="rot" aria-hidden="true">web apps.</span>
     </h1>
-    <p class="intro" data-in style="--d:6">I'm Abhiram Appani, a full-stack developer and freelancer. I take products from the first screen to the database for clients around the world.</p>
+    <p class="intro" data-in style="--d:6">I'm Abhiram Appani, a full-stack developer and freelancer. I help businesses around the world launch websites and web apps that feel considered, and automate the busywork that slows them down.</p>
     <div class="cta" data-in style="--d:7">
       <span class="magnet"><a class="btn solid round" href="#contact">Start a project <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a></span>
       <span class="magnet"><a class="btn round" href="#projects">View work</a></span>
@@ -580,26 +587,155 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="labels" id="glabels"></div>
   </div>
 </div>
+<section id="projects">
+  <div class="wrap">
+    <p class="eyebrow">Work</p>
+    <h2>Selected work</h2>
+    <p class="lede">An open-source desktop app and five concept sites built to show range, from a motion-heavy studio site to a storefront. <span id="workHow">Every one is live: hover a card to preview it, or open it and click around.</span></p>
+    <div class="work">
+      <article class="wk spot">
+        <div class="shot"><a class="poster tilt p-lu" href="work/lumen/" aria-label="Open the Lumen Studio site">
+          <span class="chrome"><i></i><i></i><i></i><span class="addr">/work/lumen</span></span>
+          <span class="pv" aria-hidden="true"><span class="lu-blob b1"></span><span class="lu-blob b2"></span><span class="lu-blob b3"></span>
+            <span class="lu-chip">Booking projects for 2027</span><span class="t">Interfaces that feel</span>
+            <span class="lu-rot"><span class="lu-words"><b>alive.</b><b>effortless.</b><b>human.</b><b>alive.</b></span></span>
+            <span class="lu-dock"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i></span></span>
+          <span class="peek" aria-hidden="true"><img alt="" data-src="img/peek-lumen.webp"></span><span class="hint" aria-hidden="true"><i></i>Live preview</span>
+        </a></div>
+        <div class="info">
+          <span class="kind">Studio site <em>Concept</em></span>
+          <h3>Lumen Studio</h3>
+          <p>A site for a motion-first design studio, built in React with 40 React Bits components: WebGL backgrounds, scroll-stacked process cards, a card-swap gallery and a playground of micro-interactions.</p>
+          <p class="hard"><b>The hard part</b>Forty components and five WebGL scenes on one page. Each component is isolated so one failure can't blank the page, and effects were cut until the page read as one style.</p>
+          <ul class="tags"><li>React</li><li>React Bits</li><li>GSAP</li><li>Motion</li><li>WebGL</li></ul>
+          <div class="links"><a class="btn sm solid round" href="work/lumen/">Open site</a></div>
+        </div>
+      </article>
+      <article class="wk spot">
+        <div class="shot"><a class="poster tilt p-dk" href="work/deskling/" aria-label="Open the Deskling page">
+          <span class="chrome"><i></i><i></i><i></i><span class="addr">/work/deskling</span></span>
+          <span class="pv" aria-hidden="true" id="dkScene"><span class="dk-pill"><i></i>Focus <b class="dk-time">24:59</b></span><span class="dk-look">Soft look</span>
+            <span class="dk-row"></span><span class="dk-desk"></span><span class="dk-fallback">Deskling</span></span>
+          <span class="peek" aria-hidden="true"><img alt="" data-src="img/peek-deskling.webp"></span><span class="hint" aria-hidden="true"><i></i>Live preview</span>
+        </a></div>
+        <div class="info">
+          <span class="kind">Desktop app <em>Open source</em></span>
+          <h3>Deskling</h3>
+          <p>A tiny buddy that lives on your desktop and keeps you on track, with a focus timer, tasks, calendar reminders and a quick-add shortcut. Five characters in three looks and 13 moods follow your pointer and react to what you do. It runs on Windows, macOS and Linux.</p>
+          <p class="hard"><b>The hard part</b>Staying tiny. Every character is drawn from a few dozen lines of shape data with no image files, and the Windows installer is about 1 MB.</p>
+          <ul class="tags"><li>Tauri</li><li>Rust</li><li>Vanilla JS</li><li>Cross-platform</li></ul>
+          <div class="links"><a class="btn sm solid round" href="work/deskling/">Open page</a><a class="btn sm round" href="https://deskling-six.vercel.app">Live demo</a><a class="btn sm round" href="https://github.com/Abhiram-awsd/Deskling">GitHub</a></div>
+        </div>
+      </article>
+      <article class="wk spot">
+        <div class="shot"><a class="poster tilt p-st" href="work/stitchwork/" aria-label="Open the Stitchwork site">
+          <span class="chrome"><i></i><i></i><i></i><span class="addr">/work/stitchwork</span></span>
+          <span class="pv" aria-hidden="true"><span class="t">Your busywork,<br>on <b>autopilot.</b></span>
+            <span class="st-flow"><span class="st-n" style="--k:0"><small>Trigger</small>New lead</span><u style="--k:0"></u><span class="st-n" style="--k:1"><small>AI step</small>Qualify</span><u style="--k:1"></u><span class="st-n" style="--k:2"><small>Branch</small>Score 70+</span><u style="--k:2"></u><span class="st-n" style="--k:3"><small>Action</small>Book a call</span></span>
+            <span class="st-log"><i></i><b class="st-run">Run #2,481</b>&nbsp;finished in 0.8s</span></span>
+          <span class="peek" aria-hidden="true"><img alt="" data-src="img/peek-stitchwork.webp"></span><span class="hint" aria-hidden="true"><i></i>Live preview</span>
+        </a></div>
+        <div class="info">
+          <span class="kind">SaaS landing page <em>Concept</em></span>
+          <h3>Stitchwork</h3>
+          <p>A launch site for an AI automation product. The hero is a working demo: drag the workflow steps around, pick a test lead and run it to watch the branch logic play out.</p>
+          <p class="hard"><b>The hard part</b>Wires that follow the steps as you drag them, and a test run that takes a different branch depending on the lead you pick.</p>
+          <ul class="tags"><li>Interactive workflow canvas</li><li>SVG</li><li>Vanilla JS</li><li>Pricing toggle</li></ul>
+          <div class="links"><a class="btn sm solid round" href="work/stitchwork/">Open site</a></div>
+        </div>
+      </article>
+      <article class="wk spot">
+        <div class="shot"><a class="poster tilt p-au" href="work/aurel/" aria-label="Open the Aurel One site">
+          <span class="chrome"><i></i><i></i><i></i><span class="addr">/work/aurel</span></span>
+          <span class="pv" aria-hidden="true"><span class="au-stage" data-m="0"><span class="au-glow"></span><span class="au-ring" data-m="0"></span><span class="au-ring" data-m="1"></span><span class="au-ring" data-m="2"></span><span class="au-ring" data-m="3"></span></span>
+            <span class="t">Health, worn quietly.</span>
+            <span class="au-meta"><span><svg viewBox="0 0 120 30"><path d="M2 15h36l6-11 8 22 7-16 5 5h54"/></svg><b class="au-bpm">62</b> bpm</span><span class="au-name">Champagne gold</span></span></span>
+          <span class="peek" aria-hidden="true"><img alt="" data-src="img/peek-aurel.webp"></span><span class="hint" aria-hidden="true"><i></i>Live preview</span>
+        </a></div>
+        <div class="info">
+          <span class="kind">3D product page <em>Concept</em></span>
+          <h3>Aurel One</h3>
+          <p>A product page for a smart ring. A real-time 3D ring turns and travels across the screen as you scroll, and switches between four metal finishes.</p>
+          <p class="hard"><b>The hard part</b>Tying the ring's position to the scroll so it lands beside the right section on any screen size, while switching finishes in real time.</p>
+          <ul class="tags"><li>Three.js</li><li>WebGL</li><li>Scroll-driven 3D</li><li>Finish switcher</li></ul>
+          <div class="links"><a class="btn sm solid round" href="work/aurel/">Open site</a></div>
+        </div>
+      </article>
+      <article class="wk spot">
+        <div class="shot"><a class="poster tilt p-ku" href="work/kuppi/" aria-label="Open the Kuppi Coffee site">
+          <span class="chrome"><i></i><i></i><i></i><span class="addr">/work/kuppi</span></span>
+          <span class="pv" aria-hidden="true"><span class="ku-name"><b>First</b><b>Rain</b></span>
+            <span class="ku-bag"><span class="ku-face"><i>Kuppi</i><em>First Rain</em><small>250 g whole bean</small></span></span>
+            <span class="ku-stick">Roasted<br>this<br>Tuesday</span><span class="ku-dots"><i class="on"></i><i></i><i></i><i></i></span></span>
+          <span class="peek" aria-hidden="true"><img alt="" data-src="img/peek-kuppi.webp"></span><span class="hint" aria-hidden="true"><i></i>Live preview</span>
+        </a></div>
+        <div class="info">
+          <span class="kind">E-commerce storefront <em>Concept</em></span>
+          <h3>Kuppi Coffee</h3>
+          <p>A storefront for a coffee roaster where picking a coffee re-themes the entire page. It has a working cart, size and grind options, and a brew-ratio calculator.</p>
+          <p class="hard"><b>The hard part</b>One source of data drives every colour, name and price, so switching coffees re-themes the whole page in a single step.</p>
+          <ul class="tags"><li>Dynamic theming</li><li>3D product tilt</li><li>Cart</li><li>Brew calculator</li></ul>
+          <div class="links"><a class="btn sm solid round" href="work/kuppi/">Open site</a></div>
+        </div>
+      </article>
+      <article class="wk spot">
+        <div class="shot"><a class="poster tilt p-ch" href="work/chillar/" aria-label="Open the Chillar site">
+          <span class="chrome"><i></i><i></i><i></i><span class="addr">/work/chillar</span></span>
+          <span class="pv" aria-hidden="true"><span class="ch-sun"></span><span class="t">Split the bill, not the <b>friendship.</b></span>
+            <span class="ch-phone"><span class="ch-bal"><small>You are owed</small><b class="ch-amt">&#8377;1,840</b></span>
+              <span class="ch-row" style="--k:0;--c:#2fd39a"><u></u>Groceries<em>&#8377;2,400</em></span><span class="ch-row" style="--k:1;--c:#ffd84d"><u></u>Wifi bill<em>&#8377;999</em></span><span class="ch-row" style="--k:2;--c:#ff6b6b"><u></u>Dinner<em>&#8377;3,200</em></span><span class="ch-row" style="--k:3;--c:#6747ff"><u></u>Electricity<em>&#8377;1,760</em></span>
+              <span class="ch-toast">All settled up</span></span>
+            <span class="ch-coin c1">&#8377;</span><span class="ch-coin c2">&#8377;</span></span>
+          <span class="peek" aria-hidden="true"><img alt="" data-src="img/peek-chillar.webp"></span><span class="hint" aria-hidden="true"><i></i>Live preview</span>
+        </a></div>
+        <div class="info">
+          <span class="kind">Mobile app landing page <em>Concept</em></span>
+          <h3>Chillar</h3>
+          <p>A launch page for an expense-splitting app. A 3D phone follows the cursor, and a working splitter calculates the fewest payments needed to settle a group.</p>
+          <p class="hard"><b>The hard part</b>Working out the fewest payments that settle a whole group, then explaining it with a before-and-after graph.</p>
+          <ul class="tags"><li>3D phone mockup</li><li>Working bill splitter</li><li>Debt simplification</li></ul>
+          <div class="links"><a class="btn sm solid round" href="work/chillar/">Open site</a></div>
+        </div>
+      </article>
+    </div>
+    <article class="feature spot" style="margin-top:22px">
+      <div>
+        <span class="now"><i></i>Building now</span>
+        <h3>Unfold</h3>
+        <p>A SaaS that turns a resume into a live portfolio site. In active development, with a live link coming when it ships.</p>
+      </div>
+      <a class="btn" href="https://github.com/Abhiram-awsd">Follow on GitHub</a>
+    </article>
+    <div class="nudge"><p><b>Need something like this?</b> I'm taking on new projects, and I'd like to hear about yours.</p><a class="btn sm solid round" href="#contact">Start a project</a></div>
+  </div>
+</section>
+
 <section id="services">
   <div class="wrap">
     <p class="eyebrow">Services</p>
-    <h2>What I do for clients</h2>
-    <p class="lede">I take freelance projects from the first conversation to the deployed product, so there is one person accountable for the whole thing.</p>
+    <h2>What I can do for you</h2>
+    <p class="lede">I take freelance projects from the first conversation to a live product, so there is one person accountable for the whole thing.</p>
     <div class="services">
       <article class="svc spot" data-l="fe">
         <span class="k">01</span>
-        <h3>Web design and development</h3>
-        <p>Websites and web apps designed and built from scratch: the interface, the API behind it and the database underneath.</p>
-        <ul><li>Design</li><li>Frontend</li><li>APIs and databases</li><li>Deployment</li></ul>
+        <h3>Websites that win clients</h3>
+        <p>Landing pages, marketing sites and portfolios that load fast, read clearly and turn visitors into enquiries.</p>
+        <ul><li>Landing pages</li><li>Marketing sites</li><li>Portfolios</li><li>Launch pages</li></ul>
+      </article>
+      <article class="svc spot" data-l="be">
+        <span class="k">02</span>
+        <h3>Web apps and dashboards</h3>
+        <p>The tools your business runs on, such as booking systems, admin panels and client portals, built from the database to the screen.</p>
+        <ul><li>Booking systems</li><li>Admin panels</li><li>Client portals</li><li>Dashboards</li></ul>
       </article>
       <article class="svc spot" data-l="tl">
-        <span class="k">02</span>
-        <h3>Custom AI automations</h3>
-        <p>Workflows that connect AI models to the tools a business already uses, so repetitive work runs on its own.</p>
-        <ul><li>Workflow automation</li><li>AI integrations</li><li>Custom tooling</li></ul>
+        <span class="k">03</span>
+        <h3>AI automations</h3>
+        <p>Follow-ups, triage and reports that run on their own, connected to the tools your team already uses.</p>
+        <ul><li>Lead follow-ups</li><li>Support triage</li><li>Chatbots</li><li>Reports</li></ul>
       </article>
     </div>
-    <p class="clients"><b>Freelance experience</b>Web and AI automation projects delivered for international clients across time zones.</p>
+    <p class="clients"><b>Every project includes</b>Design, build, deployment to a live URL, and a handover your team can run with. I work with clients in any time zone.</p>
   </div>
 </section>
 
@@ -621,129 +757,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </div>
 </section>
 
-<section id="projects">
-  <div class="wrap">
-    <p class="eyebrow">Projects</p>
-    <h2>Selected work</h2>
-    <p class="lede">An open-source desktop app and five concept sites built to show range, from a motion-heavy studio site to a storefront. Each site is live and fully interactive. Below them is what I'm building now.</p>
-    <div class="work">
-      <article class="wk spot">
-        <div class="shot"><a class="poster tilt p-lu" href="work/lumen/" aria-label="Open the Lumen Studio site">
-          <span class="chrome"><i></i><i></i><i></i><span class="addr">/work/lumen</span></span>
-          <span class="pv" aria-hidden="true"><span class="lu-blob b1"></span><span class="lu-blob b2"></span><span class="lu-blob b3"></span>
-            <span class="lu-chip">Booking projects for 2027</span><span class="t">Interfaces that feel</span>
-            <span class="lu-rot"><span class="lu-words"><b>alive.</b><b>effortless.</b><b>human.</b><b>alive.</b></span></span>
-            <span class="lu-dock"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i></span></span>
-          <span class="peek" aria-hidden="true"><img alt="" data-src="img/peek-lumen.webp"></span><span class="hint" aria-hidden="true"><i></i>Live preview</span>
-        </a></div>
-        <div class="info">
-          <span class="kind">Studio site <em>Concept</em></span>
-          <h3>Lumen Studio</h3>
-          <p>A site for a motion-first design studio, built in React with 40 React Bits components: WebGL backgrounds, scroll-stacked process cards, a card-swap gallery and a playground of micro-interactions.</p>
-          <ul class="tags"><li>React</li><li>React Bits</li><li>GSAP</li><li>Motion</li><li>WebGL</li></ul>
-          <div class="links"><a class="btn sm solid round" href="work/lumen/">Open site</a></div>
-        </div>
-      </article>
-      <article class="wk spot">
-        <div class="shot"><a class="poster tilt p-dk" href="work/deskling/" aria-label="Open the Deskling page">
-          <span class="chrome"><i></i><i></i><i></i><span class="addr">/work/deskling</span></span>
-          <span class="pv" aria-hidden="true" id="dkScene"><span class="dk-pill"><i></i>Focus <b class="dk-time">24:59</b></span><span class="dk-look">Soft look</span>
-            <span class="dk-row"></span><span class="dk-desk"></span><span class="dk-fallback">Deskling</span></span>
-          <span class="peek" aria-hidden="true"><img alt="" data-src="img/peek-deskling.webp"></span><span class="hint" aria-hidden="true"><i></i>Live preview</span>
-        </a></div>
-        <div class="info">
-          <span class="kind">Desktop app <em>Open source</em></span>
-          <h3>Deskling</h3>
-          <p>A tiny buddy that lives on your desktop and keeps you on track, with a focus timer, tasks, calendar reminders and a quick-add shortcut. Five characters in three looks and 13 moods follow your pointer and react to what you do. It runs on Windows, macOS and Linux.</p>
-          <ul class="tags"><li>Tauri</li><li>Rust</li><li>Vanilla JS</li><li>Cross-platform</li></ul>
-          <div class="links"><a class="btn sm solid round" href="work/deskling/">Open page</a><a class="btn sm round" href="https://deskling-six.vercel.app">Live demo</a><a class="btn sm round" href="https://github.com/Abhiram-awsd/Deskling">GitHub</a></div>
-        </div>
-      </article>
-      <article class="wk spot">
-        <div class="shot"><a class="poster tilt p-st" href="work/stitchwork/" aria-label="Open the Stitchwork site">
-          <span class="chrome"><i></i><i></i><i></i><span class="addr">/work/stitchwork</span></span>
-          <span class="pv" aria-hidden="true"><span class="t">Your busywork,<br>on <b>autopilot.</b></span>
-            <span class="st-flow"><span class="st-n" style="--k:0"><small>Trigger</small>New lead</span><u style="--k:0"></u><span class="st-n" style="--k:1"><small>AI step</small>Qualify</span><u style="--k:1"></u><span class="st-n" style="--k:2"><small>Branch</small>Score 70+</span><u style="--k:2"></u><span class="st-n" style="--k:3"><small>Action</small>Book a call</span></span>
-            <span class="st-log"><i></i><b class="st-run">Run #2,481</b>&nbsp;finished in 0.8s</span></span>
-          <span class="peek" aria-hidden="true"><img alt="" data-src="img/peek-stitchwork.webp"></span><span class="hint" aria-hidden="true"><i></i>Live preview</span>
-        </a></div>
-        <div class="info">
-          <span class="kind">SaaS landing page <em>Concept</em></span>
-          <h3>Stitchwork</h3>
-          <p>A launch site for an AI automation product. The hero is a working demo: drag the workflow steps around, pick a test lead and run it to watch the branch logic play out.</p>
-          <ul class="tags"><li>Interactive workflow canvas</li><li>SVG</li><li>Vanilla JS</li><li>Pricing toggle</li></ul>
-          <div class="links"><a class="btn sm solid round" href="work/stitchwork/">Open site</a></div>
-        </div>
-      </article>
-      <article class="wk spot">
-        <div class="shot"><a class="poster tilt p-au" href="work/aurel/" aria-label="Open the Aurel One site">
-          <span class="chrome"><i></i><i></i><i></i><span class="addr">/work/aurel</span></span>
-          <span class="pv" aria-hidden="true"><span class="au-stage" data-m="0"><span class="au-glow"></span><span class="au-ring" data-m="0"></span><span class="au-ring" data-m="1"></span><span class="au-ring" data-m="2"></span><span class="au-ring" data-m="3"></span></span>
-            <span class="t">Health, worn quietly.</span>
-            <span class="au-meta"><span><svg viewBox="0 0 120 30"><path d="M2 15h36l6-11 8 22 7-16 5 5h54"/></svg><b class="au-bpm">62</b> bpm</span><span class="au-name">Champagne gold</span></span></span>
-          <span class="peek" aria-hidden="true"><img alt="" data-src="img/peek-aurel.webp"></span><span class="hint" aria-hidden="true"><i></i>Live preview</span>
-        </a></div>
-        <div class="info">
-          <span class="kind">3D product page <em>Concept</em></span>
-          <h3>Aurel One</h3>
-          <p>A product page for a smart ring. A real-time 3D ring turns and travels across the screen as you scroll, and switches between four metal finishes.</p>
-          <ul class="tags"><li>Three.js</li><li>WebGL</li><li>Scroll-driven 3D</li><li>Finish switcher</li></ul>
-          <div class="links"><a class="btn sm solid round" href="work/aurel/">Open site</a></div>
-        </div>
-      </article>
-      <article class="wk spot">
-        <div class="shot"><a class="poster tilt p-ku" href="work/kuppi/" aria-label="Open the Kuppi Coffee site">
-          <span class="chrome"><i></i><i></i><i></i><span class="addr">/work/kuppi</span></span>
-          <span class="pv" aria-hidden="true"><span class="ku-name"><b>First</b><b>Rain</b></span>
-            <span class="ku-bag"><span class="ku-face"><i>Kuppi</i><em>First Rain</em><small>250 g whole bean</small></span></span>
-            <span class="ku-stick">Roasted<br>this<br>Tuesday</span><span class="ku-dots"><i class="on"></i><i></i><i></i><i></i></span></span>
-          <span class="peek" aria-hidden="true"><img alt="" data-src="img/peek-kuppi.webp"></span><span class="hint" aria-hidden="true"><i></i>Live preview</span>
-        </a></div>
-        <div class="info">
-          <span class="kind">E-commerce storefront <em>Concept</em></span>
-          <h3>Kuppi Coffee</h3>
-          <p>A storefront for a coffee roaster where picking a coffee re-themes the entire page. It has a working cart, size and grind options, and a brew-ratio calculator.</p>
-          <ul class="tags"><li>Dynamic theming</li><li>3D product tilt</li><li>Cart</li><li>Brew calculator</li></ul>
-          <div class="links"><a class="btn sm solid round" href="work/kuppi/">Open site</a></div>
-        </div>
-      </article>
-      <article class="wk spot">
-        <div class="shot"><a class="poster tilt p-ch" href="work/chillar/" aria-label="Open the Chillar site">
-          <span class="chrome"><i></i><i></i><i></i><span class="addr">/work/chillar</span></span>
-          <span class="pv" aria-hidden="true"><span class="ch-sun"></span><span class="t">Split the bill, not the <b>friendship.</b></span>
-            <span class="ch-phone"><span class="ch-bal"><small>You are owed</small><b class="ch-amt">&#8377;1,840</b></span>
-              <span class="ch-row" style="--k:0;--c:#2fd39a"><u></u>Groceries<em>&#8377;2,400</em></span><span class="ch-row" style="--k:1;--c:#ffd84d"><u></u>Wifi bill<em>&#8377;999</em></span><span class="ch-row" style="--k:2;--c:#ff6b6b"><u></u>Dinner<em>&#8377;3,200</em></span><span class="ch-row" style="--k:3;--c:#6747ff"><u></u>Electricity<em>&#8377;1,760</em></span>
-              <span class="ch-toast">All settled up</span></span>
-            <span class="ch-coin c1">&#8377;</span><span class="ch-coin c2">&#8377;</span></span>
-          <span class="peek" aria-hidden="true"><img alt="" data-src="img/peek-chillar.webp"></span><span class="hint" aria-hidden="true"><i></i>Live preview</span>
-        </a></div>
-        <div class="info">
-          <span class="kind">Mobile app landing page <em>Concept</em></span>
-          <h3>Chillar</h3>
-          <p>A launch page for an expense-splitting app. A 3D phone follows the cursor, and a working splitter calculates the fewest payments needed to settle a group.</p>
-          <ul class="tags"><li>3D phone mockup</li><li>Working bill splitter</li><li>Debt simplification</li></ul>
-          <div class="links"><a class="btn sm solid round" href="work/chillar/">Open site</a></div>
-        </div>
-      </article>
-    </div>
-    <article class="feature spot" style="margin-top:22px">
-      <div>
-        <span class="now"><i></i>Building now</span>
-        <h3>Unfold</h3>
-        <p>A SaaS that turns a resume into a live portfolio site. In active development, with a live link coming when it ships.</p>
-      </div>
-      <a class="btn" href="https://github.com/Abhiram-awsd">Follow on GitHub</a>
-    </article>
-  </div>
-</section>
 
 <section id="about">
   <div class="wrap about">
     <div>
       <p class="eyebrow">About</p>
-      <h2>I like owning the whole feature</h2>
-      <p id="aboutLead">I'm a full-stack developer and freelancer. I've worked with clients around the world on web design, web development and custom AI automations.</p>
-      <p>I enjoy the parts of a product that users never see as much as the parts they do. A good schema, a clean API and a fast interface are the same job to me.</p>
+      <h2>Hi, I'm Abhiram.</h2>
+      <p id="aboutLead">I'm a full-stack developer and freelancer based in India, building websites, web apps and AI automations for clients around the world.</p>
+      <p>I care about the half second between a click and its answer. That's why I design the interface, write the API and model the database myself: when one person owns all three, nothing gets lost in between.</p>
+      <p>When I'm not building for clients, I build for myself. Deskling, the desktop buddy up in my work, is one of those projects. And when I step away from the keyboard, I take photos; a few of them are below.</p>
     </div>
     <ul class="how">
       <li><b>Typed from end to end</b><span>TypeScript on the client and the server, with validation on every request in between.</span></li>
@@ -777,9 +799,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div>
     <p class="eyebrow">Contact</p>
     <h2>Let's build <em>something.</em></h2>
-    <p class="lede">Have a website, a web app or an automation in mind? I work with clients in any time zone. Send me a few lines about it and I'll reply with next steps.</p>
+    <p class="lede">Have a website, a web app or an automation in mind? Tell me what you're building, when you need it and a rough budget, and I'll reply with next steps. No pressure, and no long forms.</p>
     <div class="mail">
-      <a class="spec" id="mailBtn" href="mailto:abhiram.appani11@gmail.com?subject=Project%20enquiry">Email me <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13L13 5M6.5 5H13v6.5"/></svg></a>
+      <a class="spec" id="mailBtn" href="mailto:abhiram.appani11@gmail.com?subject=Project%20enquiry&body=What%20I%27m%20building%3A%0A%0AWhen%20I%20need%20it%3A%0A%0ARough%20budget%3A%0A">Email me <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13L13 5M6.5 5H13v6.5"/></svg></a>
       <span class="addr">abhiram.appani11@gmail.com</span>
     </div>
     <div class="cta">
@@ -1168,6 +1190,7 @@ if (fine && !reduce){
       ${city || hills.map(([c, y], k) => `<path d="${ridge(y, i*3+k)}" fill="${c}"/>`).join("")}</svg>`;
     return {src:"data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg), alt:`Placeholder illustration: ${name.toLowerCase()}`, caption:`Photo ${String(i+1).padStart(2,"0")}`, place:"coming soon", placeholder:true}; };
   const items = PHOTOS.length ? PHOTOS.slice(0, 8) : Array.from({length:6}, (_,i) => art(i));
+  if (!fine) $("#workHow").textContent = "Every one is live: open any of them and click around.";
   if (!fine) $("#photos .lede").textContent = "Away from the keyboard, I take photos. Swipe a print sideways to send it to the back of the pile, or tap one to look closer.";
   $("#picCount").textContent = PHOTOS.length ? `${items.length} prints` : "Placeholder prints until my photos are in";
 
