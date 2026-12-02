@@ -15,7 +15,7 @@ It is a static site with no build step: plain HTML, CSS and JavaScript.
 | `work/deskling/` | Product page for Deskling, drawing its characters with the app's own `characters.js` |
 | `lumen-src/` | React + Vite source for the Lumen site |
 | `work/kuppi/` | Concept: coffee storefront with dynamic theming and a cart |
-| `work/chillar/` | Concept: app landing page with a working bill splitter |
+| `work/chillar/` | Concept: landing page with a working bill splitter and debt graph (built output) |
 | `img/` | Hover previews for the project cards (captures of each site) |
 | `photos/` | Images for the photography section |
 

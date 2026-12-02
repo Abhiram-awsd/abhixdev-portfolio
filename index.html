@@ -350,27 +350,27 @@ h1 .w{display:inline-block;animation:blur-in .9s var(--ease-out) backwards;anima
 .ku-dots i.on{background:var(--fg)}
 
 /* Chillar: expenses slide in, the balance counts up, coins drop and the group settles */
-.p-ch{background:#f3f0ff;color:#17132b}
+.p-ch{background:#e9ebf5;color:#14172e}
 .p-ch .pv{flex-direction:row;align-items:center;justify-content:flex-start;padding:0 0 0 7%;overflow:hidden}
-.ch-sun{position:absolute;right:-6%;top:-14%;width:44%;aspect-ratio:1;border-radius:50%;background:#ffd84d;animation:ch-sun 8s ease-in-out infinite alternate}
+.ch-sun{position:absolute;right:-6%;top:-14%;width:44%;aspect-ratio:1;border-radius:50%;background:#f5c518;animation:ch-sun 8s ease-in-out infinite alternate}
 @keyframes ch-sun{to{transform:translate(-4%,6%) scale(1.05)}}
 .p-ch .t{position:relative;width:46%;font:900 5.6cqw/.98 "Gabarito",var(--sans);letter-spacing:-.03em}
-.p-ch .t b{color:#6747ff;font-weight:900}
-.ch-phone{position:absolute;right:11%;top:50%;width:25cqw;aspect-ratio:9/17.5;margin-top:-24.3cqw;border:.7cqw solid #17132b;border-radius:3.4cqw;background:#fbfaff;
+.p-ch .t b{color:inherit;font-weight:900}
+.ch-phone{position:absolute;right:11%;top:50%;width:25cqw;aspect-ratio:9/17.5;margin-top:-24.3cqw;border:.7cqw solid #14172e;border-radius:3.4cqw;background:#f5f6fb;
   transform:rotate(6deg);box-shadow:1.6cqw 2cqw 0 rgba(23,19,43,.16);padding:3.2cqw 1.6cqw 1.6cqw;display:flex;flex-direction:column;gap:1.2cqw}
-.ch-phone::before{content:"";position:absolute;left:50%;top:.9cqw;width:7cqw;height:1.6cqw;margin-left:-3.5cqw;border-radius:99px;background:#17132b}
-.ch-bal{background:#6747ff;color:#fff;border:.3cqw solid #17132b;border-radius:1.8cqw;padding:1.3cqw 1.5cqw}
+.ch-phone::before{content:"";position:absolute;left:50%;top:.9cqw;width:7cqw;height:1.6cqw;margin-left:-3.5cqw;border-radius:99px;background:#14172e}
+.ch-bal{background:#2e3fe8;color:#f5f6fb;border:.3cqw solid #14172e;border-radius:1.8cqw;padding:1.3cqw 1.5cqw}
 .ch-bal small{display:block;font:500 1.25cqw var(--sans);opacity:.85}
 .ch-bal b{display:block;font:900 3.6cqw/1.1 "Gabarito",var(--sans);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.ch-row{display:flex;align-items:center;gap:1cqw;background:#fff;border:.3cqw solid #17132b;border-radius:1.4cqw;padding:.9cqw 1cqw;font:600 1.35cqw var(--sans);
+.ch-row{display:flex;align-items:center;gap:1cqw;background:#f5f6fb;border:.3cqw solid #14172e;border-radius:1.4cqw;padding:.9cqw 1cqw;font:600 1.35cqw var(--sans);
   animation:ch-in 6s var(--ease-out) infinite;animation-delay:calc(var(--k) * .35s)}
 .ch-row u{flex:none;width:2.4cqw;aspect-ratio:1;border-radius:.6cqw;border:.25cqw solid #17132b;background:var(--c)}
 .ch-row em{margin-left:auto;font:700 1.35cqw "Gabarito",var(--sans);font-style:normal;font-variant-numeric:tabular-nums}
 @keyframes ch-in{0%{opacity:0;transform:translateX(30%)}9%,88%{opacity:1;transform:none}96%,100%{opacity:0;transform:translateX(-12%)}}
-.ch-toast{position:absolute;left:50%;bottom:1.6cqw;white-space:nowrap;font:700 1.4cqw var(--sans);background:#2fd39a;border:.3cqw solid #17132b;border-radius:99px;padding:.7cqw 1.5cqw;
+.ch-toast{position:absolute;left:50%;bottom:1.6cqw;white-space:nowrap;font:700 1.4cqw var(--sans);background:#f5c518;border:.3cqw solid #14172e;border-radius:99px;padding:.7cqw 1.5cqw;
   transform:translateX(-50%) scale(0);animation:ch-toast 6s cubic-bezier(.3,1.6,.6,1) infinite}
 @keyframes ch-toast{0%,58%{transform:translateX(-50%) scale(0)}66%,90%{transform:translateX(-50%) scale(1)}96%,100%{transform:translateX(-50%) scale(0)}}
-.ch-coin{position:absolute;width:5.4cqw;aspect-ratio:1;border-radius:50%;background:#ffd84d;border:.35cqw solid #17132b;box-shadow:.4cqw .4cqw 0 #17132b;display:grid;place-items:center;
+.ch-coin{position:absolute;width:5.4cqw;aspect-ratio:1;border-radius:50%;background:#f5c518;border:.35cqw solid #14172e;box-shadow:.4cqw .4cqw 0 #14172e;display:grid;place-items:center;
   font:900 2.5cqw "Gabarito",var(--sans);opacity:0;animation:ch-drop 6s cubic-bezier(.3,1.25,.6,1) infinite}
 .ch-coin.c1{left:56%;top:12%}.ch-coin.c2{left:47%;top:46%;animation-delay:.45s;width:4.2cqw;font-size:2cqw}
 @keyframes ch-drop{0%{opacity:0;transform:translateY(-120%) rotate(-40deg)}10%{opacity:1}22%,70%{opacity:1;transform:none}80%,100%{opacity:0;transform:translateY(30%) rotate(20deg)}}
@@ -683,18 +683,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           <span class="chrome"><i></i><i></i><i></i><span class="addr">/work/chillar</span></span>
           <span class="pv" aria-hidden="true"><span class="ch-sun"></span><span class="t">Split the bill, not the <b>friendship.</b></span>
             <span class="ch-phone"><span class="ch-bal"><small>You are owed</small><b class="ch-amt">&#8377;1,840</b></span>
-              <span class="ch-row" style="--k:0;--c:#2fd39a"><u></u>Groceries<em>&#8377;2,400</em></span><span class="ch-row" style="--k:1;--c:#ffd84d"><u></u>Wifi bill<em>&#8377;999</em></span><span class="ch-row" style="--k:2;--c:#ff6b6b"><u></u>Dinner<em>&#8377;3,200</em></span><span class="ch-row" style="--k:3;--c:#6747ff"><u></u>Electricity<em>&#8377;1,760</em></span>
+              <span class="ch-row" style="--k:0;--c:#2e3fe8"><u></u>Groceries<em>&#8377;2,400</em></span><span class="ch-row" style="--k:1;--c:#f5c518"><u></u>Wifi bill<em>&#8377;960</em></span><span class="ch-row" style="--k:2;--c:#2e3fe8"><u></u>Dinner<em>&#8377;3,200</em></span><span class="ch-row" style="--k:3;--c:#f5c518"><u></u>Electricity<em>&#8377;1,800</em></span>
               <span class="ch-toast">All settled up</span></span>
             <span class="ch-coin c1">&#8377;</span><span class="ch-coin c2">&#8377;</span></span>
           <span class="peek" aria-hidden="true"><img alt="" data-src="img/peek-chillar.webp"></span><span class="hint" aria-hidden="true"><i></i>Live preview</span>
         </a></div>
         <div class="info">
-          <span class="kind">Mobile app landing page <em>Concept</em></span>
+          <span class="kind">Web landing page <em>Concept</em></span>
           <h3>Chillar</h3>
-          <p>A launch page for an expense-splitting app. A 3D phone follows the cursor, and a working splitter calculates the fewest payments needed to settle a group.</p>
+          <p>A landing page for splitting group expenses. A 3D phone follows the cursor, and a working splitter calculates the fewest payments needed to settle a group.</p>
           <p class="hard"><b>The hard part</b>Working out the fewest payments that settle a whole group, then explaining it with a before-and-after graph.</p>
           <ul class="tags"><li>3D phone mockup</li><li>Working bill splitter</li><li>Debt simplification</li></ul>
-          <div class="links"><a class="btn sm solid round" href="work/chillar/">Open site</a></div>
+          <div class="links"><a class="btn sm solid round" href="work/chillar/">Open site</a><a class="btn sm round" href="https://chillar-abhi.vercel.app">Live demo</a><a class="btn sm round" href="https://github.com/Abhiram-awsd/chillar">GitHub</a></div>
         </div>
       </article>
     </div>
